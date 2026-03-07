@@ -2,18 +2,19 @@ pipeline {
     agent any
 
     tools {
-        nodejs 'Node20' // Doit correspondre au NOM que tu as donné dans Jenkins > Tools
+        nodejs 'nodejs' // <--- C'est le nom exact que tu as mis dans ta capture
     }
 
     stages {
         stage('Installation') {
             steps {
-                sh 'npm install' // Pour Windows, on utilisera 'bat' plus tard si sh ne marche pas
+                // Important : on utilise 'bat' car tu es sous Windows
+                bat 'npm install'
             }
         }
         stage('Build') {
             steps {
-                echo 'Construction de l application...'
+                echo 'Construction terminee avec succes !'
             }
         }
     }
