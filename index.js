@@ -8,7 +8,7 @@ app.get('/add/:a/:b', (req, res) => {
     res.status(200).json({ result: a + b });
 });
 
-// Route pour la division
+// Route pour la division..
 app.get('/divide/:a/:b', (req, res) => {
     const a = parseInt(req.params.a);
     const b = parseInt(req.params.b);
