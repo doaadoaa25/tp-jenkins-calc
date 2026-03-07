@@ -1,15 +1,17 @@
 pipeline {
     agent any
-
     tools {
-        nodejs 'nodejs' // <--- C'est le nom exact que tu as mis dans ta capture
+        nodejs 'nodejs' 
     }
-
     stages {
         stage('Installation') {
             steps {
-                // Important : on utilise 'bat' car tu es sous Windows
                 bat 'npm install'
+            }
+        }
+        stage('Test') { // NOUVELLE ÉTAPE
+            steps {
+                bat 'npm test'
             }
         }
         stage('Build') {
